@@ -1,0 +1,49 @@
+[project]
+name = "terminalmind"
+version = "0.0.1"
+description = "A TUI TerminalMind game, written in Python"
+readme = "README.md"
+authors = [
+  { name = "Fynn Joshua Jeske", email = "fynn.jeske@student.htw-berlin.de" },
+  { name = "Jan Bunke", email = "jan.bunke@student.htw-berlin.de" },
+  { name = "Lasse Petzel", email = "lasse.petzel@student.htw-berlin.de" },
+  { name = "Mohammed Sameer Rahman", email = "mohammed.rahman@student.htw-berlin.de" },
+  { name = "Sean Bien", email = "sean.bien@student.htw-berlin.de" },
+]
+
+requires-python = ">=3.13"
+
+[project.urls]
+Repository = "https://gitlab.rz.htw-berlin.de/s0589660/wise24-25_superhirn_13"
+
+[dependency-groups]
+dev = [
+  "pytest>=7.2.0",
+  "pytest-cov>=4.0.0",
+  "ruff>=0.6.9",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project.scripts]
+terminalmind = "terminalmind:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+fix = true
+
+[tool.ruff.lint.per-file-ignores]
+# disable useOfAssert for tests
+"tests/*" = ["S101"]
+
+[tool.coverage.report]
+skip_empty = true
+
+[tool.coverage.run]
+branch = true
+source = ["terminalmind"]
