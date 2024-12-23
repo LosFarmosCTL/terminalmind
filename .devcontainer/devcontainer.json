@@ -7,13 +7,21 @@
 
   "customizations": {
     "vscode": {
-      "extensions": ["ms-python.python"],
+      "extensions": [
+        "ms-python.debugpy",
+        "detachhead.basedpyright",
+        "charliermarsh.ruff"
+      ],
       "settings": {
         "python.testing.pytestArgs": ["tests"],
         "python.testing.unittestEnabled": false,
         "python.testing.pytestEnabled": true,
         "python.defaultInterpreterPath": "/workspaces/terminalmind/.venv/bin/python",
-        "python.testing.pytestPath": "/workspaces/terminalmind/.venv/bin/pytest"
+        "python.testing.pytestPath": "/workspaces/terminalmind/.venv/bin/pytest",
+        "editor.formatOnSave": true,
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff"
+        }
       }
     }
   }
