@@ -47,3 +47,7 @@ skip_empty = true
 [tool.coverage.run]
 branch = true
 source = ["terminalmind"]
+
+[tool.basedpyright]
+ignore =  ["terminalmind/UI"]
+
