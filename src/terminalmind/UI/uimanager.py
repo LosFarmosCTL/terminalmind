@@ -9,7 +9,7 @@ from TermTk import TTkInput, TTkTerm
 # import terminalmind.UI.titlescreen as titlescreen
 from TermTk import TTkLayout
 from terminalmind.UI.abstractscreen import AbstractScreen
-from terminalmind.UI.gamescreen import GamesScreen
+from terminalmind.UI.gamescreen import GameScreen
 from terminalmind.UI.titlescreen import TitleScreen
 from terminalmind.UI.abstractmanager import AbstractManager
 
@@ -19,8 +19,8 @@ class UIManager(AbstractManager):
 
     root: ttk.TTk
     keycallbackFunc: Callable
-    currentGame: AbstractScreen = None  # pyright:ignore
-    titleScreen: AbstractScreen
+    currentGame: GameScreen = None  # pyright:ignore
+    titleScreen: TitleScreen
 
     def __init__(self):
         self.root = ttk.TTk()
@@ -43,9 +43,9 @@ class UIManager(AbstractManager):
 
     def createNewGame(self, targetScreen: str):
         if targetScreen == "breaker":
-            UIManager.currentGame = GamesScreen(role="breaker", manager=self)
+            UIManager.currentGame = GameScreen(role="breaker", manager=self)
         elif targetScreen == "maker":
-            UIManager.currentGame = GamesScreen(role="maker", manager=self)
+            UIManager.currentGame = GameScreen(role="maker", manager=self)
 
         if UIManager.currentGame is not None:
             self.evalNextScreen(UIManager.currentGame.getScreen())
@@ -93,12 +93,10 @@ class UIManager(AbstractManager):
         self.root.mainloop()
 
     def receiveEvaluation(self, eval: list[int]) -> None:
-        pass
-        # UIManager.currentGame.receiveEvaluation(eval)
+        UIManager.currentGame.receiveEvaluation(eval)
 
     def receiveGuess(self, guess: list[int]) -> None:
-        pass
-        # UIManager.currentGame.receiveGuess(guess)
+        UIManager.currentGame.receiveGuess(guess)
 
     def resumeGame(self):
         pass
