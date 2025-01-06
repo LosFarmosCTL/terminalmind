@@ -11,10 +11,10 @@ authors = [
   { name = "Sean Bien", email = "sean.bien@student.htw-berlin.de" },
 ]
 
-requires-python = ">=3.13"
 dependencies = [
     "requests>=2.32.3",
     "requests-mock>=1.12.1",
+    "pytermtk>=0.41.0a54",
 ]
 
 [project.urls]
