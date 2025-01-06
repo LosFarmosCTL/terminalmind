@@ -416,7 +416,7 @@ class GameScreen(AbstractScreen):
     def nextRowBreaker(self):
         if self.currentRow == 0:
             return
-        if self.currentColumn != GameScreen.BORDCOLUMNS:
+        if self.currentColumn != self.BORDCOLUMNS:
             return
         self.currentRow -= 1
         self.currentColumn = 0
@@ -427,7 +427,7 @@ class GameScreen(AbstractScreen):
     def nextRowMaker(self):
         if self.currentRow == GameScreen.BORDROWS - 1:
             return
-        if self.currentColumn != GameScreen.BORDCOLUMNS:
+        if self.currentColumn != self.BORDCOLUMNS:
             self.pinArrayEvalLabels[self.currentRow][self.currentColumn].setColor(
                 GameScreen.backgroundColorEval + GameScreen.holeColorEval
             )

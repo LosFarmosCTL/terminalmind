@@ -106,6 +106,15 @@ wheels = [
 ]
 
 [[package]]
+name = "pytermtk"
+version = "0.41.0a54"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/9d/96/74989b8e228fb99b9a00519bbf0ed603c423202fee2c2653f6696b264715/pytermtk-0.41.0a54.tar.gz", hash = "sha256:f1b08658334131fcaef1c8d760ce949a976591de937e296c24b6af9b86542bfc", size = 292260 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/31/80/3641dcfd7932dd96feeed79bb633b1de07fb42076dba3f5095a81951ca71/pyTermTk-0.41.0a54-py3-none-any.whl", hash = "sha256:8803053d18eb9e06a8f3d8038b7ed09df1769950dfb0b3ec417fc8432d290502", size = 454432 },
+]
+
+[[package]]
 name = "pytest"
 version = "8.3.4"
 source = { registry = "https://pypi.org/simple" }
@@ -192,6 +201,7 @@ source = { editable = "." }
 dependencies = [
     { name = "requests" },
     { name = "requests-mock" },
+    { name = "pytermtk" },
 ]
 
 [package.dev-dependencies]
@@ -205,6 +215,7 @@ dev = [
 requires-dist = [
     { name = "requests", specifier = ">=2.32.3" },
     { name = "requests-mock", specifier = ">=1.12.1" },
+    { name = "pytermtk", specifier = ">=0.41.0a54" }
 ]
 
 [package.metadata.requires-dev]
