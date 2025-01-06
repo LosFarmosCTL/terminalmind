@@ -1,17 +1,22 @@
+from dataclasses import dataclass
 from typing import final, overload
 
 from terminalmind.board.pin import Pin
 
 
 @final
+@dataclass
 class Board:
     def __init__(self, rows: int, columns: int) -> None:
         self.noOfRows = rows
         self.noOfColumns = columns
 
-        self.rows: list[BoardRow | None] = []
+        self.rows: list[BoardRow] = []
+        self.feedback: list[Feedback] = []
 
     def addRow(self, pins: list[Pin]):
+        if len(self.feedback) != len(self.rows):
+            raise Exception("row can only be added after feedback")
         if len(self.rows) >= self.noOfRows:
             raise Exception("maximum number of rows reached")
         elif len(pins) != self.noOfColumns:
@@ -19,8 +24,19 @@ class Board:
 
         self.rows.append(BoardRow(pins))
 
+    def addFeedback(self, pins: list[Pin]):
+        if len(self.feedback) >= self.noOfRows:
+            raise Exception("maximum number of feedbacks reached")
+        if len(self.rows) == len(self.feedback):
+            raise Exception("feedback can only be added after a row")
+        elif len(pins) != self.noOfColumns:
+            raise Exception("incorrect number of pins in feedback")
+
+        self.feedback.append(Feedback(pins))
+
 
 @final
+@dataclass
 class BoardRow:
     def __init__(self, pins: list[Pin]) -> None:
         self.pins = pins
@@ -30,6 +46,7 @@ class BoardRow:
 
 
 @final
+@dataclass
 class Feedback:
     @overload
     def __init__(self, pins: list[Pin]) -> None: ...
