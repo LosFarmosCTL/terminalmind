@@ -56,6 +56,16 @@ def test_init_request_failure(requests_mock: Mocker):
         _ = RemoteCodeMaker("127.0.0.1", 3000, 4, 6, "test")
 
 
+def test_init_from_game_data():
+    maker = RemoteCodeMaker("127.0.0.1", 3000, 4, 6, "test", 1234)
+
+    assert maker.url == "http://127.0.0.1:3000"
+    assert maker.gameid == 1234
+    assert maker.gamerid == "test"
+    assert maker.positions == 4
+    assert maker.colors == 6
+
+
 def test_feedback_response_parsing(requests_mock: Mocker):
     result = asdict(
         GameData(
