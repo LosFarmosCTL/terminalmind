@@ -324,22 +324,42 @@ class GameScreen(AbstractScreen):
     def sendEval(self):
         # TODO: implement connection to backend here
         evalRow: list[int] = self.pinArrayEval[self.currentRow]
+        isSolved = False
+        evaluation = [x for x in evalRow if x==8]
+        if len(evalRow) == len(evaluation):
+            isSolved = True
+        
+        if isSolved:
+            self.manager.gotowinorlose(False)
+
         self.inputlock = True
+        self.manager.feedback(evalRow)
+        self.nextRow()
         # self.nextRow()
 
     def sendGuess(self):
         # TODO: implement connection to backend here
         guessRow: list[int] = self.pinArrayGame[self.currentRow]
         self.inputlock = True
+        self.manager.guess(guessRow)
         # self.nextRow()
 
     def receiveGuess(self, guess: list[int]):
+        for i in range(len(guess)):
+            self.pinArrayGameLabels[self.currentRow][i].setColor(
+                self.evalColor(guess[i]) + GameScreen.backgroundColorGameboard
+            )
+            self.pinArrayGame[self.currentRow][i] = guess[i]
         self.inputlock = False
-        # TODO: implement receiving guess from backend
 
     def receiveEvaluation(self, eval: list[int]):
+        for i in range(len(eval)):
+            self.pinArrayEvalLabels[self.currentRow][i].setColor(
+                self.evalColor(eval[i]) + GameScreen.backgroundColorEval
+            )
+            self.pinArrayEval[self.currentRow][i] = eval[i]
         self.inputlock = False
-        # TODO: implement receiving evaluation from backend
+        self.nextRow()
 
     def removePin(self):
         raise NotImplementedError("this should never be called, if it does initialization went wrong")

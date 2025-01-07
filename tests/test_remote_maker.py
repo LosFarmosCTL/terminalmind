@@ -94,7 +94,7 @@ def test_feedback_response_parsing(requests_mock: Mocker):
     _ = requests_mock.post("http://127.0.0.1:3000", json=result)
 
     row = BoardRow([Pin.RED, Pin.GREEN, Pin.BLUE, Pin.RED])
-    feedback = remote_maker.getFeedback(row)
+    feedback = remote_maker.get_feedback(row)
 
     assert feedback.pins == [Pin.WHITE, Pin.WHITE, Pin.BLACK]
 
@@ -126,7 +126,7 @@ def test_feedback_request_body(requests_mock: Mocker):
         )
     )
 
-    _ = remote_maker.getFeedback(row)
+    _ = remote_maker.get_feedback(row)
 
     assert mock.last_request is not None
     assert mock.last_request.json() == expected_result
@@ -149,4 +149,4 @@ def test_feedback_request_failure(requests_mock: Mocker):
     _ = requests_mock.post("http://127.0.0.1:3000", exc=requests.ConnectionError)
 
     with pytest.raises(Exception):
-        _ = remote_maker.getFeedback(BoardRow([]))
+        _ = remote_maker.get_feedback(BoardRow([]))

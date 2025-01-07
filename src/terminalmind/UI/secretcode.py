@@ -1,7 +1,8 @@
-# pyright:basic
+# pyright:standard
 # pyright:reportArgumentType=false
 from typing import Any
-from TermTk.TTkCore.ttk import TTkKeyEvent, TTkMouseEvent
+from TermTk.TTkCore.ttk import TTkKeyEvent
+from terminalmind.UI.abstractmanager import AbstractManager
 from terminalmind.UI.abstractscreen import AbstractScreen
 import TermTk as ttk
 from TermTk import TTkFrame, TTkHBoxLayout, TTkLabel, TTkString, TTkVBoxLayout, TTkWidget
@@ -90,12 +91,13 @@ class SecretCode(AbstractScreen):
     emptycircleLabel = TTkLabel(text=emptycircle, alignment=TTkK.CENTER_ALIGN)
     codehbox.addWidget(emptycircleLabel)
 
-    def __init__(self, UIManager, codelength: int, colorlength: int):
-        self.UIManager = UIManager
-        self.codelenght = codelength
+    def __init__(self, UIManager: AbstractManager, codelength: int, colorlength: int):
+        self.ui_manager = UIManager
+        self.codelength = codelength
         self.colorlength = colorlength
         self.validcolors = [str(i) for i in range(1, colorlength + 1)]
         self.labelArray = [self.emptycircleLabel]
+        self.secret: list[int] = []
 
         self.initHelpText()
 
@@ -113,10 +115,10 @@ class SecretCode(AbstractScreen):
         if kevt is not None:
             SecretCode.logging(f"length of labelArray {self.labelArray.__len__()}")
             if kevt.key == "k":
-                self.UIManager.quit()
+                self.ui_manager.quit()
             elif kevt.key in self.validcolors:
                 # SecretCode.logging(f"keyCallBack called with {kevt.key}")
-                if self.labelArray.__len__() >= self.codelenght + 1:
+                if self.labelArray.__len__() >= self.codelength + 1:
                     return
                 if self.labelArray.__len__() == 1:
                     self.labelArray[0].hide()
@@ -127,12 +129,14 @@ class SecretCode(AbstractScreen):
                 )
                 self.labelArray.append(newlabel)
                 self.codehbox.addWidget(newlabel)
+                self.secret.append(int(kevt.key))
             if kevt.key == TTkK.Key_Backspace:
                 if self.labelArray.__len__() > 1:
                     SecretCode.logging("backspace called")
                     removedlabel: TTkLabel = self.labelArray.pop()
 
                     removedlabel.hide()
+                    self.secret.pop()
                     SecretCode.logging(f"codehbox.children BEFORE: {self.codehbox.children()}")
                     self.codehbox.removeWidget(removedlabel)
                     SecretCode.logging(f"codehbox.children AFTER: {self.codehbox.children()}")
@@ -142,7 +146,8 @@ class SecretCode(AbstractScreen):
                     #   self.codehbox.addWidget(label)
                     # self.inputframe.layout().removeItem(label)
             if kevt.key == TTkK.Key_Enter:
-                pass  # pass on the code here
+                if len(self.labelArray) == self.codelength + 1:
+                    self.ui_manager.gotogamefromsecret(self.secret)
 
     def evalColor(self, color: int) -> ttk.TTkColor:
         # gameScreen.logging(f"evalColor called with {Pin(color).name!r}")

@@ -10,6 +10,6 @@ class HumanCodeBreaker(CodeBreaker):
         # self.onGuessRequested = onGuessRequested
 
     @override
-    def getGuess(self, board: Board) -> BoardRow:
+    def get_guess(self, board: Board) -> BoardRow:
         # return self.onGuessRequested()
         return BoardRow([])

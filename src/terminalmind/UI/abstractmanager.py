@@ -53,7 +53,7 @@ class AbstractManager(ABC):
         pass
 
     @abstractmethod
-    def gotocpuorhuman(self, ip: str, port: str):
+    def gotocpuorhuman(self, ip: str, port: int):
         pass
 
     @abstractmethod
@@ -82,4 +82,12 @@ class AbstractManager(ABC):
 
     @abstractmethod
     def gotofromchooseamount(self, codelenght: int, maxcolors: int):
+        pass
+
+    @abstractmethod
+    def feedback(self, feedback: list[int]):
+        pass
+
+    @abstractmethod
+    def guess(self, guess: list[int]):
         pass

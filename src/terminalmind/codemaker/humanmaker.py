@@ -13,7 +13,7 @@ class HumanCodeMaker(CodeMaker):
 
     # TODO: if the player gives unplausible/incorrect feedback, an exception could be used to abort the game
     @override
-    def getFeedback(self, row: BoardRow) -> Feedback:
+    def get_feedback(self, row: BoardRow) -> Feedback:
         # TODO: onFeedbackRequested has to be connected to the UI
         # return self.onFeedbackRequested()
         return Feedback([])

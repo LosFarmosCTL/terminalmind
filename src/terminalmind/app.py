@@ -3,8 +3,7 @@ from .terminalmind import TerminalMind
 
 def main():
     """Entrypoint for the application."""
-    game = TerminalMind()
-    game.run()
+    _ = TerminalMind()
 
 
 if __name__ == "__main__":  # pragma: no cover

@@ -22,7 +22,7 @@ class CPUCodeMaker(CodeMaker):
             self.code = BoardRow(pins)
 
     @override
-    def getFeedback(self, row: BoardRow) -> Feedback:
+    def get_feedback(self, row: BoardRow) -> Feedback:
         pins: list[Pin] = []
 
         for i in range(self.positions):

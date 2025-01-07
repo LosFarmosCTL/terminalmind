@@ -18,8 +18,8 @@ def test_init():
 
 def test_init_with_board():
     board = Board(10, 5)
-    board.addRow([Pin.RED, Pin.RED, Pin.GREEN, Pin.GREEN, Pin.YELLOW])
-    board.addFeedback([Pin.BLACK, Pin.WHITE, Pin.WHITE])
+    board.add_row([Pin.RED, Pin.RED, Pin.GREEN, Pin.GREEN, Pin.YELLOW])
+    board.add_feedback([Pin.BLACK, Pin.WHITE, Pin.WHITE])
 
     cpu_breaker = CPUCodeBreaker(5, 8, board)
 
@@ -30,18 +30,18 @@ def test_get_guess_initial():
     board = Board(10, 5)
     cpu_breaker = CPUCodeBreaker(5, 8, board)
 
-    guess = cpu_breaker.getGuess(board)
+    guess = cpu_breaker.get_guess(board)
 
     assert guess.pins == [Pin.RED, Pin.RED, Pin.GREEN, Pin.GREEN, Pin.YELLOW]
 
 
 def test_get_guess():
     board = Board(10, 5)
-    board.addRow([Pin.RED, Pin.RED, Pin.GREEN, Pin.GREEN, Pin.YELLOW])
-    board.addFeedback([Pin.BLACK, Pin.WHITE, Pin.WHITE])
+    board.add_row([Pin.RED, Pin.RED, Pin.GREEN, Pin.GREEN, Pin.YELLOW])
+    board.add_feedback([Pin.BLACK, Pin.WHITE, Pin.WHITE])
 
     cpu_breaker = CPUCodeBreaker(5, 8, board)
 
-    guess = cpu_breaker.getGuess(board)
+    guess = cpu_breaker.get_guess(board)
 
     assert guess.pins == [Pin.RED, Pin.GREEN, Pin.RED, Pin.BLUE, Pin.BLUE]

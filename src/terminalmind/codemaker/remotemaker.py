@@ -35,7 +35,7 @@ class RemoteCodeMaker(CodeMaker):
             self.colors = result.colors
 
     @override
-    def getFeedback(self, row: BoardRow) -> Feedback:
+    def get_feedback(self, row: BoardRow) -> Feedback:
         data = asdict(
             GameData(
                 gameid=self.gameid,

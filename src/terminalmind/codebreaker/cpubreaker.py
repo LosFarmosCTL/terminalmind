@@ -36,7 +36,7 @@ class CPUCodeBreaker(CodeBreaker):
                 ]
 
     @override
-    def getGuess(self, board: Board) -> BoardRow:
+    def get_guess(self, board: Board) -> BoardRow:
         if len(board.rows) == 0:
             return BoardRow(pins=self.initial_guess)
         else:

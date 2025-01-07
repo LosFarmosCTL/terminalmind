@@ -1,0 +1,250 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-01-07 00:49+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: chooseamountscreen.py:14
+msgid ""
+"\n"
+"    ╔═╗╔═╗╔╦╗╔═╗  ╦  ╔═╗╔╗╔╔═╗╔╦╗╦ ╦\n"
+"    ║  ║ ║ ║║║╣   ║  ║╣ ║║║║ ╦ ║ ╠═╣\n"
+"    ╚═╝╚═╝═╩╝╚═╝  ╩═╝╚═╝╝╚╝╚═╝ ╩ ╩ ╩\n"
+"    "
+msgstr ""
+
+#: chooseamountscreen.py:20
+msgid ""
+"\n"
+"    ╔═╗╔╦╗╔═╗╦ ╦╔╗╔╔╦╗  ╔═╗╔═╗╦  ╔═╗╦═╗╔═╗\n"
+"    ╠═╣║║║║ ║║ ║║║║ ║   ║  ║ ║║  ║ ║╠╦╝╚═╗\n"
+"    ╩ ╩╩ ╩╚═╝╚═╝╝╚╝ ╩   ╚═╝╚═╝╩═╝╚═╝╩╚═╚═╝\n"
+"    "
+msgstr ""
+
+#: chooseamountscreen.py:36
+msgid ""
+"\n"
+"    ╔═╗╔╗╔╔╦╗╔═╗╦═╗  ╔╦╗╔═╗  ╔═╗╔═╗╔╗╔╔╦╗╦╔╗╔╦ ╦╔═╗\n"
+"    ║╣ ║║║ ║ ║╣ ╠╦╝   ║ ║ ║  ║  ║ ║║║║ ║ ║║║║║ ║║╣ \n"
+"    ╚═╝╝╚╝ ╩ ╚═╝╩╚═   ╩ ╚═╝  ╚═╝╚═╝╝╚╝ ╩ ╩╝╚╝╚═╝╚═╝\n"
+"    "
+msgstr ""
+
+#: computerorhumanscreen.py:14
+msgid ""
+"\n"
+"    ╔═╗╦  ╔═╗╦ ╦  ╦ ╦╔═╗╦ ╦╦═╗╔═╗╔═╗╦  ╔═╗\n"
+"    ╠═╝║  ╠═╣╚╦╝  ╚╦╝║ ║║ ║╠╦╝╚═╗║╣ ║  ╠╣ \n"
+"    ╩  ╩═╝╩ ╩ ╩    ╩ ╚═╝╚═╝╩╚═╚═╝╚═╝╩═╝╚  \n"
+"    "
+msgstr ""
+
+#: computerorhumanscreen.py:20
+msgid ""
+"\n"
+"    ╦  ╔═╗╔╦╗  ╔═╗╔═╗╦ ╦  ╔═╗╦  ╔═╗╦ ╦    \n"
+"    ║  ║╣  ║   ║  ╠═╝║ ║  ╠═╝║  ╠═╣╚╦╝    \n"
+"    ╩═╝╚═╝ ╩   ╚═╝╩  ╚═╝  ╩  ╩═╝╩ ╩ ╩     \n"
+"    "
+msgstr ""
+
+#: continuescreen.py:14 networkscreen.py:27
+msgid ""
+"\n"
+"    ╔═╗╔═╗╔╗╔╔╦╗╦╔╗╔╦ ╦╔═╗  ╔═╗╔═╗╦  ╦╔═╗\n"
+"    ║  ║ ║║║║ ║ ║║║║║ ║║╣   ╚═╗╠═╣╚╗╔╝║╣ \n"
+"    ╚═╝╚═╝╝╚╝ ╩ ╩╝╚╝╚═╝╚═╝  ╚═╝╩ ╩ ╚╝ ╚═╝\n"
+"    "
+msgstr ""
+
+#: continuescreen.py:20
+msgid ""
+"\n"
+"    ╔═╗╔╦╗╔═╗╦═╗╔╦╗  ╔═╗╔╗╔╔═╗╦ ╦\n"
+"    ╚═╗ ║ ╠═╣╠╦╝ ║   ╠═╣║║║║╣ ║║║\n"
+"    ╚═╝ ╩ ╩ ╩╩╚═ ╩   ╩ ╩╝╚╝╚═╝╚╩╝\n"
+"    "
+msgstr ""
+
+#: gamescreen.py:19
+msgid "Game"
+msgstr ""
+
+#: gamescreen.py:20
+msgid "Evaluation"
+msgstr ""
+
+#: gamescreen.py:21 l10n.py:30 l10n.py:32
+msgid "help"
+msgstr ""
+
+#: namescreen.py:16
+msgid ""
+"\n"
+"    ╔═╗╔╗╔╔╦╗╔═╗╦═╗  ╦ ╦╔═╗╦ ╦╦═╗  ╔╗╔╔═╗╔╦╗╔═╗\n"
+"    ║╣ ║║║ ║ ║╣ ╠╦╝  ╚╦╝║ ║║ ║╠╦╝  ║║║╠═╣║║║║╣ \n"
+"    ╚═╝╝╚╝ ╩ ╚═╝╩╚═   ╩ ╚═╝╚═╝╩╚═  ╝╚╝╩ ╩╩ ╩╚═╝\n"
+"    "
+msgstr ""
+
+#: networkinputscreen.py:15
+msgid ""
+"\n"
+"    ╔═╗╔╗╔╔╦╗╔═╗╦═╗  ╦╔═╗\n"
+"    ║╣ ║║║ ║ ║╣ ╠╦╝  ║╠═╝\n"
+"    ╚═╝╝╚╝ ╩ ╚═╝╩╚═  ╩╩  \n"
+"    "
+msgstr ""
+
+#: networkinputscreen.py:21
+msgid ""
+"\n"
+"    ╔═╗╔╗╔╔╦╗╔═╗╦═╗  ╔═╗╔═╗╦═╗╔╦╗\n"
+"    ║╣ ║║║ ║ ║╣ ╠╦╝  ╠═╝║ ║╠╦╝ ║ \n"
+"    ╚═╝╝╚╝ ╩ ╚═╝╩╚═  ╩  ╚═╝╩╚═ ╩ \n"
+"    "
+msgstr ""
+
+#: networkinputscreen.py:27
+msgid ""
+"\n"
+"    ╔═╗╔═╗╔╗╔╔╦╗╦╔╗╔╦ ╦╔═╗\n"
+"    ║  ║ ║║║║ ║ ║║║║║ ║║╣ \n"
+"    ╚═╝╚═╝╝╚╝ ╩ ╩╝╚╝╚═╝╚═╝\n"
+"    "
+msgstr ""
+
+#: networkscreen.py:15
+msgid ""
+"\n"
+"    ╔═╗╦  ╔═╗╦ ╦  ╔═╗╔╗╔╦  ╦╔╗╔╔═╗\n"
+"    ╠═╝║  ╠═╣╚╦╝  ║ ║║║║║  ║║║║║╣ \n"
+"    ╩  ╩═╝╩ ╩ ╩   ╚═╝╝╚╝╩═╝╩╝╚╝╚═╝\n"
+"    "
+msgstr ""
+
+#: networkscreen.py:21
+msgid ""
+"\n"
+"    ╔═╗╦  ╔═╗╦ ╦  ╔═╗╔═╗╔═╗╦  ╦╔╗╔╔═╗\n"
+"    ╠═╝║  ╠═╣╚╦╝  ║ ║╠╣ ╠╣ ║  ║║║║║╣ \n"
+"    ╩  ╩═╝╩ ╩ ╩   ╚═╝╚  ╚  ╩═╝╩╝╚╝╚═╝\n"
+"    "
+msgstr ""
+
+#: networkscreen.py:32
+msgid ""
+"\n"
+"    ╔═╗ ┬ ┬┬┌┬┐\n"
+"    ║═╬╗│ ││ │ \n"
+"    ╚═╝╚└─┘┴ ┴ \n"
+msgstr ""
+
+#: pausemenu.py:14
+msgid ""
+"\n"
+"    ╔═╗╔═╗╦  ╦╔═╗   ┬   ╔═╗ ╦ ╦╦╔╦╗\n"
+"    ╚═╗╠═╣╚╗╔╝║╣   ┌┼─  ║═╬╗║ ║║ ║ \n"
+"    ╚═╝╩ ╩ ╚╝ ╚═╝  └┘   ╚═╝╚╚═╝╩ ╩ \n"
+"    "
+msgstr ""
+
+#: pausemenu.py:20
+msgid ""
+"\n"
+"    ╔═╗ ╦ ╦╦╔╦╗\n"
+"    ║═╬╗║ ║║ ║ \n"
+"    ╚═╝╚╚═╝╩ ╩ \n"
+"    "
+msgstr ""
+
+#: pausemenu.py:26
+msgid ""
+"\n"
+"    ╦═╗╔═╗╔═╗╦ ╦╔╦╗╔═╗\n"
+"    ╠╦╝║╣ ╚═╗║ ║║║║║╣ \n"
+"    ╩╚═╚═╝╚═╝╚═╝╩ ╩╚═╝\n"
+"    "
+msgstr ""
+
+#: secretcode.py:17
+msgid ""
+"\n"
+"    ╔╦╗╔═╗╦╔═╔═╗  ╦ ╦╔═╗╦ ╦╦═╗  ╔═╗╔═╗╔╦╗╔═╗\n"
+"    ║║║╠═╣╠╩╗║╣   ╚╦╝║ ║║ ║╠╦╝  ║  ║ ║ ║║║╣ \n"
+"    ╩ ╩╩ ╩╩ ╩╚═╝   ╩ ╚═╝╚═╝╩╚═  ╚═╝╚═╝═╩╝╚═╝\n"
+"    "
+msgstr ""
+
+#: secretcode.py:66
+msgid "1 -> Red\n"
+msgstr ""
+
+#: secretcode.py:67
+msgid "2 -> Green\n"
+msgstr ""
+
+#: secretcode.py:68
+msgid "3 -> Yellow\n"
+msgstr ""
+
+#: secretcode.py:69
+msgid "4 -> Blue\n"
+msgstr ""
+
+#: secretcode.py:70
+msgid "5 -> Orange\n"
+msgstr ""
+
+#: secretcode.py:71
+msgid "6 -> Brown\n"
+msgstr ""
+
+#: secretcode.py:72
+msgid "7 -> White\n"
+msgstr ""
+
+#: secretcode.py:73
+msgid "8 -> Black\n"
+msgstr ""
+
+#: titlescreen.py:17
+msgid ""
+"\n"
+"  ╔═╗┬  ┌─┐┬ ┬  ┌─┐┌─┐  ╔╦╗┌─┐┬┌─┌─┐┬─┐\n"
+"  ╠═╝│  ├─┤└┬┘  ├─┤└─┐  ║║║├─┤├┴┐├┤ ├┬┘\n"
+"  ╩  ┴─┘┴ ┴ ┴   ┴ ┴└─┘  ╩ ╩┴ ┴┴ ┴└─┘┴└─\n"
+"  "
+msgstr ""
+
+#: titlescreen.py:23
+msgid ""
+"\n"
+"  ╔═╗┬  ┌─┐┬ ┬  ┌─┐┌─┐  ╔╗ ┬─┐┌─┐┌─┐┬┌─┌─┐┬─┐\n"
+"  ╠═╝│  ├─┤└┬┘  ├─┤└─┐  ╠╩╗├┬┘├┤ ├─┤├┴┐├┤ ├┬┘\n"
+"  ╩  ┴─┘┴ ┴ ┴   ┴ ┴└─┘  ╚═╝┴└─└─┘┴ ┴┴ ┴└─┘┴└─\n"
+"  "
+msgstr ""
+
+#: titlescreen.py:29
+msgid ""
+"\n"
+"  ╔═╗ ┬ ┬┬┌┬┐\n"
+"  ║═╬╗│ ││ │ \n"
+"  ╚═╝╚└─┘┴ ┴  \n"
+"  "
+msgstr ""

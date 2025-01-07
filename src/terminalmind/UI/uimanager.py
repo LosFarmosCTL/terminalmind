@@ -8,7 +8,6 @@ from TermTk import TTkInput, TTkTerm
 
 # import terminalmind.UI.titlescreen as titlescreen
 from TermTk import TTkLayout
-from terminalmind.UI.abstractscreen import AbstractScreen
 from terminalmind.UI.chooseamountscreen import ChooseAmountScreen
 from terminalmind.UI.computerorhumanscreen import ComputerOrHumanScreen
 from terminalmind.UI.gamescreen import GameScreen
@@ -28,8 +27,19 @@ class UIManager(AbstractManager):
     keycallbackFunc: Callable
     currentGame: GameScreen = None  # pyright:ignore
     titleScreen: TitleScreen
+    uiman: "UIManager"
 
-    def __init__(self, savedgameexists: bool = False) -> None:
+    def __init__(
+        self,
+        startGameCallback: Callable[[int, int, str | None, int | None, str | None, str | None, str | None], None],
+        inputFeedbackCallback: Callable[[list[int]], None],
+        inputGuessCallback: Callable[[list[int]], None],
+        savedgameexists: bool = False,
+    ) -> None:
+        self.startGameCallback = startGameCallback
+        self.inputFeedbackCallback = inputFeedbackCallback
+        self.inputGuessCallback = inputGuessCallback
+
         self.root = ttk.TTk()
         self.keycallbackFunc = Callable
         # init all screens here
@@ -41,6 +51,10 @@ class UIManager(AbstractManager):
         self.colorAmount = 8
         self.positionAmount = 5
         self.role = ""
+        self.player: str | None = None
+        self.ip: str | None = None
+        self.port: int | None = None
+        UIManager.uiman = self
         self.firstStart()
 
     def quit(self):
@@ -58,21 +72,6 @@ class UIManager(AbstractManager):
 
     def load(self):
         pass
-
-    def gotogame(self, role: str, maxPositions: int, maxColors: int):
-        if role == "breaker":
-            UIManager.currentGame = GameScreen(
-                role="breaker", manager=self, maxPositions=maxPositions, maxColors=maxColors
-            )
-        elif role == "maker":
-            UIManager.currentGame = GameScreen(
-                role="maker", manager=self, maxPositions=maxPositions, maxColors=maxColors
-            )
-
-        if UIManager.currentGame is not None:
-            self.evalNextScreen(UIManager.currentGame.getScreen())
-        else:
-            return self.titleScreen.getScreen()
 
     def evalNextScreen(
         self,
@@ -112,13 +111,15 @@ class UIManager(AbstractManager):
         self.keycallbackFunc = screenReturn[2]
         TTkInput.inputEvent.connect(self.keycallbackFunc)
 
-        self.root.mainloop()
+        self.root.mainloop() 
 
     def receiveEvaluation(self, eval: list[int]) -> None:
-        UIManager.currentGame.receiveEvaluation(eval)
+        UIManager.logging(f"received evaluation {eval}")
+        self.currentGame.receiveEvaluation(eval)
 
     def receiveGuess(self, guess: list[int]) -> None:
-        UIManager.currentGame.receiveGuess(guess)
+        UIManager.logging(f"received guess {guess}")
+        self.currentGame.receiveGuess(guess)
 
     def resumeGame(self):
         pass
@@ -135,7 +136,7 @@ class UIManager(AbstractManager):
         self.networkinputscreen = NetworkInputScreen(self)
         self.evalNextScreen(self.networkinputscreen.getScreen())
 
-    def gotocpuorhuman(self, ip: str, port: str):
+    def gotocpuorhuman(self, ip: str, port: int):
         self.role = "breaker"
         self.cpuvhuman = ComputerOrHumanScreen(self)
         self.ip = ip
@@ -177,10 +178,22 @@ class UIManager(AbstractManager):
         elif self.role == "maker":
             self.gotosecret(codelenght, maxcolors)
 
+    def gotogame(self, role: str, maxPositions: int, maxColors: int):
+        if role == "breaker":
+            UIManager.currentGame = GameScreen(
+                role="breaker", manager=self, maxPositions=maxPositions, maxColors=maxColors
+            )
 
-def main() -> None:
-    pass
+        elif role == "maker":
+            UIManager.currentGame = GameScreen(
+                role="maker", manager=self, maxPositions=maxPositions, maxColors=maxColors
+            )
 
+        self.startGameCallback(maxPositions, maxColors, self.ip, self.port, self.name, self.player, self.role)
+        self.evalNextScreen(UIManager.currentGame.getScreen())
 
-if __name__ == "__main__":
-    UI = UIManager()
+    def feedback(self, feedback: list[int]):
+        self.inputFeedbackCallback(feedback)
+
+    def guess(self, guess: list[int]):
+        self.inputGuessCallback(guess)
