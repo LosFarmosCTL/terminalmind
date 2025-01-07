@@ -4,7 +4,7 @@ from typing import Any
 from TermTk.TTkCore.ttk import TTkKeyEvent, TTkMouseEvent
 from terminalmind.UI.abstractscreen import AbstractScreen
 import TermTk as ttk
-from TermTk import TTkFrame, TTkHBoxLayout, TTkLabel, TTkString, TTkVBoxLayout
+from TermTk import TTkFrame, TTkHBoxLayout, TTkLabel, TTkString, TTkVBoxLayout, TTkWidget
 from TermTk import TTkK
 
 from terminalmind.board.pin import Pin
@@ -109,7 +109,7 @@ class SecretCode(AbstractScreen):
         for i in range(self.colorlength):
             self.helpframe.addWidget(TTkLabel(text=self.helpTextArray[i]))
 
-    def keyCallBack(self, kevt: TTkKeyEvent, mevt: TTkMouseEvent):
+    def keyCallBack(self, kevt: TTkKeyEvent):
         if kevt is not None:
             SecretCode.logging(f"length of labelArray {self.labelArray.__len__()}")
             if kevt.key == "k":
@@ -165,7 +165,7 @@ class SecretCode(AbstractScreen):
                 return ttk.TTkColor.fg("#7A7A7A")  # pyright:ignore
 
     def getScreen(self):
-        widgetArray = [
+        widgetArray: list[TTkWidget] = [
             self.helpframe,
             self.inputframe,
         ]

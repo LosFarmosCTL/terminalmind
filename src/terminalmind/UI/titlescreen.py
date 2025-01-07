@@ -96,10 +96,10 @@ class TitleScreen(AbstractScreen):
                         TitleScreen.logging("down")
                 case TTkK.Key_Enter:  # enter
                     if TitleScreen.itemValue == 0:
-                        self.manager.createNewGame("maker")
+                        self.manager.gotochooseamountoffline("maker")
 
                     elif TitleScreen.itemValue == 1:
-                        self.manager.createNewGame("breaker")
+                        self.manager.gotochooseamountoffline("breaker")
 
                     elif TitleScreen.itemValue == 2:
                         self.manager.quit()

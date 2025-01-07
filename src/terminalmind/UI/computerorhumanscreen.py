@@ -1,9 +1,10 @@
 # pyright:basic
 from typing import Any
 from TermTk.TTkCore.ttk import TTkKeyEvent
+from terminalmind.UI.abstractmanager import AbstractManager
 from terminalmind.UI.abstractscreen import AbstractScreen
 import TermTk as ttk
-from TermTk import TTkLabel, TTkVBoxLayout
+from TermTk import TTkLabel, TTkVBoxLayout, TTkWidget
 from TermTk import TTkK
 import terminalmind.UI.l10n as l10n
 
@@ -44,7 +45,7 @@ class ComputerOrHumanScreen(AbstractScreen):
     labelArray = [playYourselfLabel, letCpuPlayLabel]
     selectedItem = 0
 
-    def __init__(self, UIManager):
+    def __init__(self, UIManager: AbstractManager):
         self.UIManager = UIManager
 
     @staticmethod
@@ -78,12 +79,12 @@ class ComputerOrHumanScreen(AbstractScreen):
                         )
                 case TTkK.Key_Enter:
                     if ComputerOrHumanScreen.selectedItem == 0:
-                        pass  # load a saved game here
+                        self.UIManager.gotochooseamountonline(player="human")
                     elif ComputerOrHumanScreen.selectedItem == 1:
-                        self.UIManager  # start title her
+                        self.UIManager.gotochooseamountonline(player="cpu")
 
     def getScreen(self):
-        widgetArray = [
+        widgetArray: list[TTkWidget] = [
             ComputerOrHumanScreen.logoLabel,
             ComputerOrHumanScreen.playYourselfLabel,
             ComputerOrHumanScreen.letCpuPlayLabel,

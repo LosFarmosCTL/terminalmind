@@ -4,7 +4,7 @@ from typing import Any
 from TermTk.TTkCore.ttk import TTkKeyEvent
 from terminalmind.UI.abstractscreen import AbstractScreen
 import TermTk as ttk
-from TermTk import TTkLabel, TTkVBoxLayout
+from TermTk import TTkLabel, TTkVBoxLayout, TTkWidget, widget
 from TermTk import TTkK
 
 
@@ -78,6 +78,7 @@ class WinLose(AbstractScreen):
                 pass  # go to title screen here
 
     def getScreen(self):
+        widgetArray: list[TTkWidget] = []
         if self.win:
             widgetArray = [
                 self.emptylabel,

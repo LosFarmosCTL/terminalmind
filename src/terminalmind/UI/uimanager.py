@@ -9,9 +9,16 @@ from TermTk import TTkInput, TTkTerm
 # import terminalmind.UI.titlescreen as titlescreen
 from TermTk import TTkLayout
 from terminalmind.UI.abstractscreen import AbstractScreen
+from terminalmind.UI.chooseamountscreen import ChooseAmountScreen
+from terminalmind.UI.computerorhumanscreen import ComputerOrHumanScreen
 from terminalmind.UI.gamescreen import GameScreen
+from terminalmind.UI.namescreen import NameScreen
+from terminalmind.UI.networkinputscreen import NetworkInputScreen
+from terminalmind.UI.networkscreen import NetworkScreen
+from terminalmind.UI.secretcode import SecretCode
 from terminalmind.UI.titlescreen import TitleScreen
 from terminalmind.UI.abstractmanager import AbstractManager
+from terminalmind.UI.winlose import WinLose
 
 
 class UIManager(AbstractManager):
@@ -22,10 +29,18 @@ class UIManager(AbstractManager):
     currentGame: GameScreen = None  # pyright:ignore
     titleScreen: TitleScreen
 
-    def __init__(self):
+    def __init__(self, savedgameexists: bool = False) -> None:
         self.root = ttk.TTk()
         self.keycallbackFunc = Callable
         # init all screens here
+        self.savedgamexsists = savedgameexists
+        self.networkscreen = NetworkScreen(self, False)
+        self.chooseamountscreen = ChooseAmountScreen(self)
+        self.namescreen = NameScreen(self)
+        self.name = ""
+        self.colorAmount = 8
+        self.positionAmount = 5
+        self.role = ""
         self.firstStart()
 
     def quit(self):
@@ -41,11 +56,18 @@ class UIManager(AbstractManager):
     def loadSavedGame(self, savegame):
         pass
 
-    def createNewGame(self, targetScreen: str):
-        if targetScreen == "breaker":
-            UIManager.currentGame = GameScreen(role="breaker", manager=self)
-        elif targetScreen == "maker":
-            UIManager.currentGame = GameScreen(role="maker", manager=self)
+    def load(self):
+        pass
+
+    def gotogame(self, role: str, maxPositions: int, maxColors: int):
+        if role == "breaker":
+            UIManager.currentGame = GameScreen(
+                role="breaker", manager=self, maxPositions=maxPositions, maxColors=maxColors
+            )
+        elif role == "maker":
+            UIManager.currentGame = GameScreen(
+                role="maker", manager=self, maxPositions=maxPositions, maxColors=maxColors
+            )
 
         if UIManager.currentGame is not None:
             self.evalNextScreen(UIManager.currentGame.getScreen())
@@ -74,13 +96,13 @@ class UIManager(AbstractManager):
         TTkInput.inputEvent.connect(self.keycallbackFunc)
 
     def firstStart(self) -> None:
-        self.titleScreen = TitleScreen(self)
+        self.networkscreen = NetworkScreen(self, self.savedgamexsists)
         TTkInput.init()
 
         TTkInput.close()
         TTkTerm.setEcho(True)
 
-        screenReturn: tuple[TTkLayout, list[TTkWidget], Callable[[TTkKeyEvent], None]] = self.titleScreen.getScreen()
+        screenReturn: tuple[TTkLayout, list[TTkWidget], Callable[[TTkKeyEvent], None]] = self.networkscreen.getScreen()
         self.root.setLayout(screenReturn[0])
         returnedWidgets: list[TTkWidget] = screenReturn[1]
         for widget in returnedWidgets:
@@ -100,6 +122,60 @@ class UIManager(AbstractManager):
 
     def resumeGame(self):
         pass
+
+    def gototitle(self):
+        self.titleScreen = TitleScreen(self)
+        self.evalNextScreen(self.titleScreen.getScreen())
+
+    def gotoname(self):
+        self.namescreen = NameScreen(self)
+        self.evalNextScreen(self.namescreen.getScreen())
+
+    def gotontinput(self, name: str):
+        self.networkinputscreen = NetworkInputScreen(self)
+        self.evalNextScreen(self.networkinputscreen.getScreen())
+
+    def gotocpuorhuman(self, ip: str, port: str):
+        self.role = "breaker"
+        self.cpuvhuman = ComputerOrHumanScreen(self)
+        self.ip = ip
+        self.port = port
+        self.evalNextScreen(self.cpuvhuman.getScreen())
+
+    def gotochooseamountonline(self, player: str):
+        self.player = player
+        self.chooseamount = ChooseAmountScreen(self)
+        self.evalNextScreen(self.chooseamount.getScreen())
+
+    def gotochooseamountoffline(self, role: str):
+        self.role = role
+        self.chooseamount = ChooseAmountScreen(self)
+        self.evalNextScreen(self.chooseamount.getScreen())
+
+    def gotopause(self):
+        pass
+
+    def gotosecret(self, maxPositions: int, maxColors: int):
+        self.maxPositions = maxPositions
+        self.maxColors = maxColors
+        self.secretcode = SecretCode(self, maxPositions, maxColors)
+        self.evalNextScreen(self.secretcode.getScreen())
+
+    def gotowinorlose(self, win: bool):
+        self.winorlose = WinLose(self, win)
+        self.evalNextScreen(self.winorlose.getScreen())
+
+    def gotogamefromsecret(self, secret: list[int]):
+        self.secret = secret
+        self.gotogame("maker", self.maxPositions, self.maxColors)
+
+    def gotofromchooseamount(self, codelenght: int, maxcolors: int):
+        self.colorAmount = maxcolors
+        self.codelenght = codelenght
+        if self.role == "breaker":
+            self.gotogame("breaker", codelenght, maxcolors)
+        elif self.role == "maker":
+            self.gotosecret(codelenght, maxcolors)
 
 
 def main() -> None:

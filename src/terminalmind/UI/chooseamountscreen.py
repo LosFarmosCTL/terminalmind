@@ -1,6 +1,7 @@
 # pyright:basic
 from typing import Any
 from TermTk.TTkCore.ttk import TTkKeyEvent
+from terminalmind.UI.abstractmanager import AbstractManager
 from terminalmind.UI.abstractscreen import AbstractScreen
 import TermTk as ttk
 from TermTk import TTkGridLayout, TTkLabel
@@ -42,9 +43,11 @@ class ChooseAmountScreen(AbstractScreen):
     codeLengthLabel = TTkLabel(text=codeLengthAscii)  # 1 #pyright:ignore
     codeLengthLabel.setColor(ttk.TTkColor.fg("#f1162d"))  # pyright:ignore
     amountColorsLabel = TTkLabel(text=amountColorsAscii)  # 0 #pyright:ignore
+    amountColorsLabel.setAlignment(TTkK.Alignment.CENTER_ALIGN)  # pyright:ignore
 
     codeLengthNumberLabel = TTkLabel(text="5")  # pyright:ignore
     amountColorsNumberLabel = TTkLabel(text="8")  # pyright:ignore
+    amountColorsNumberLabel.setAlignment(TTkK.Alignment.CENTER_ALIGN)  # pyright:ignore
 
     logoLabel: TTkLabel = TTkLabel(text=LogoAscii)  # pyright:ignore
     continueLabel = TTkLabel(text=continueAscii)  # 1 #pyright:ignore
@@ -59,7 +62,7 @@ class ChooseAmountScreen(AbstractScreen):
     activeLabel = codeLengthLabel
     activeCounter = codeLength
 
-    def __init__(self, UIManager):
+    def __init__(self, UIManager: AbstractManager):
         self.UIManager = UIManager
         self.gridlayout.addWidget(self.logoLabel, row=0, col=0)
         self.gridlayout.addWidget(self.codeLengthLabel, row=2, col=0)
@@ -120,8 +123,7 @@ class ChooseAmountScreen(AbstractScreen):
                         self.amountColorsLabel.setColor(ttk.TTkColor.RST)  # pyright:ignore
                         self.codeLengthLabel.setColor(ttk.TTkColor.fg("#f1162d"))  # pyright:ignore
                 case TTkK.Key_Enter:
-                    if ChooseAmountScreen.position == 0:
-                        pass  # TODO: send out the amounts here
+                    self.UIManager.gotofromchooseamount(self.codeLength, self.amountColors)
 
     def getScreen(self):
         widgetArray = [

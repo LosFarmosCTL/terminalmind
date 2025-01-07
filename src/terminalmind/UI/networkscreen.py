@@ -89,11 +89,11 @@ class NetworkScreen(AbstractScreen):
                         NetworkScreen.position -= 1
                 case TTkK.Key_Enter:
                     if NetworkScreen.position == 0:
-                        pass  # start online here, go to networkinput
+                        self.UIManager.gotoname()
                     elif NetworkScreen.position == 1:
-                        self.UIManager  # start offline here
+                        self.UIManager.gototitle()
                     elif NetworkScreen.position == 2:
-                        pass  # load a saved game here
+                        self.UIManager.load()
 
             for label in NetworkScreen.labelArray:
                 label.setColor(ttk.TTkColor.RST)  # pyright:ignore

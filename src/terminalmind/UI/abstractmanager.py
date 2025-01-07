@@ -10,16 +10,18 @@ class AbstractManager(ABC):
         pass
 
     @abstractmethod
-    def createNewGame(self, role: str):
+    def gotogame(self, role: str):
         pass
 
     @abstractmethod
     def evalNextScreen(
         self,
-        screen: tuple[
-            TTkLayout, list[TTkWidget], Callable[[TTkKeyEvent, TTkMouseEvent], None]
-        ],
+        screen: tuple[TTkLayout, list[TTkWidget], Callable[[TTkKeyEvent, TTkMouseEvent], None]],
     ):
+        pass
+
+    @abstractmethod
+    def load(self):
         pass
 
     @abstractmethod
@@ -36,4 +38,48 @@ class AbstractManager(ABC):
 
     @abstractmethod
     def resumeGame(self):
+        pass
+
+    @abstractmethod
+    def gototitle(self):
+        pass
+
+    @abstractmethod
+    def gotoname(self):
+        pass
+
+    @abstractmethod
+    def gotontinput(self, name: str):
+        pass
+
+    @abstractmethod
+    def gotocpuorhuman(self, ip: str, port: str):
+        pass
+
+    @abstractmethod
+    def gotochooseamountonline(self, player: str):
+        pass
+
+    @abstractmethod
+    def gotochooseamountoffline(self, role: str):
+        pass
+
+    @abstractmethod
+    def gotopause(self):
+        pass
+
+    @abstractmethod
+    def gotosecret(self):
+        pass
+
+    @abstractmethod
+    def gotowinorlose(self, win: bool):
+        pass
+
+    @abstractmethod
+    def gotogamefromsecret(self, secret: list[int]):
+        pass
+
+    @abstractmethod
+    def gotofromchooseamount(self, codelenght: int, maxcolors: int):
         pass

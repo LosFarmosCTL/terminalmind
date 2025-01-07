@@ -1,10 +1,11 @@
 # pyright:basic
 # pyright:reportArgumentType=false
 from typing import Any
-from TermTk.TTkCore.ttk import TTkKeyEvent, TTkMouseEvent
+from TermTk.TTkCore.ttk import TTkKeyEvent
+from terminalmind.UI.abstractmanager import AbstractManager
 from terminalmind.UI.abstractscreen import AbstractScreen
 import TermTk as ttk
-from TermTk import TTkLabel, TTkVBoxLayout
+from TermTk import TTkLabel, TTkVBoxLayout, TTkWidget
 from TermTk import TTkK
 import re
 import terminalmind.UI.l10n as l10n
@@ -64,7 +65,7 @@ class NetworkInputScreen(AbstractScreen):
     # vboxlayout.addWidget(continueLabel)
     # vboxlayout.addWidget(newLabel)
 
-    def __init__(self, UIManager):
+    def __init__(self, UIManager: AbstractManager):
         self.UIManager = UIManager
         self.activeLabel = NetworkInputScreen.IPLabel
         self.enterIPLabel.setColor(ttk.TTkColor.fg("#f1162d"))
@@ -76,7 +77,7 @@ class NetworkInputScreen(AbstractScreen):
             file.write(text.__str__())
             file.write("\n")
 
-    def keyCallBack(self, kevt: TTkKeyEvent, mevt: TTkMouseEvent):
+    def keyCallBack(self, kevt: TTkKeyEvent):
         if kevt is not None:
             # NetworkInputScreen.logging(f"{kevt.key}")
             if kevt.key == "k":
@@ -117,7 +118,7 @@ class NetworkInputScreen(AbstractScreen):
                         portStr = self.PortLabel.text().__str__()
                         if self.is_valid_ip(ipStr) and int(portStr) < 65536 and int(portStr) > 0:
                             NetworkInputScreen.logging(f"input accepted {ipStr}:{portStr}")
-                    pass  # send off the internet request here
+                            self.UIManager.gotocpuorhuman(ipStr, int(portStr))
                 case TTkK.Key_Down:
                     if self.selectedItem < 2:
                         self.selectedItem += 1
@@ -132,7 +133,7 @@ class NetworkInputScreen(AbstractScreen):
             # NetworkInputScreen.logging(f"selected item {self.selectedItem}")
 
     def getScreen(self):
-        widgetArray = [
+        widgetArray: list[TTkWidget] = [
             # self.logoLabel,
             self.enterIPLabel,
             self.IPLabel,

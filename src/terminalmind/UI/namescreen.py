@@ -1,13 +1,13 @@
 # pyright:basic
 # pyright:reportArgumentType=false
 from typing import Any
-from TermTk.TTkCore.ttk import TTkKeyEvent, TTkMouseEvent
+from TermTk.TTkCore.ttk import TTkKeyEvent
 from terminalmind.UI.abstractscreen import AbstractScreen
 import TermTk as ttk
-from TermTk import TTkLabel, TTkVBoxLayout
+from TermTk import TTkLabel, TTkVBoxLayout, TTkWidget
 from TermTk import TTkK
-from terminalmind.UI.uimanager import UIManager
 import terminalmind.UI.l10n as l10n
+from terminalmind.UI.abstractmanager import AbstractManager
 
 
 class NameScreen(AbstractScreen):
@@ -40,7 +40,7 @@ class NameScreen(AbstractScreen):
     # vboxlayout.addWidget(continueLabel)
     # vboxlayout.addWidget(newLabel)
 
-    def __init__(self, UIManager: UIManager):
+    def __init__(self, UIManager: AbstractManager):
         self.UIManager = UIManager
 
     @staticmethod
@@ -49,14 +49,32 @@ class NameScreen(AbstractScreen):
             file.write(text.__str__())
             file.write("\n")
 
-    def keyCallBack(self, kevt: TTkKeyEvent, mevt: TTkMouseEvent):
+    def keyCallBack(self, kevt: TTkKeyEvent):
         if kevt is not None:
             if kevt.type == ttk.TTkK.Character:
                 if kevt.key == "k":
                     self.UIManager.quit()
+                else:
+                    namettkStr = NameScreen.nameLabel.text()
+                    nameStr = namettkStr.__str__()
+                    nameStr = nameStr.strip()
+                    if nameStr.__len__() >= 10:
+                        return
+                    # diamfont for numbers
+                    NameScreen.logging(nameStr)
+                    NameScreen.nameLabel.setText(nameStr + kevt.key)
+            if kevt.key == TTkK.Key_Backspace:
+                nameStr = NameScreen.nameLabel.text().__str__()
+                NameScreen.nameLabel.setText(nameStr[:-1])
+            if kevt.key == TTkK.Key_Enter:
+                nameStr = NameScreen.nameLabel.text().__str__()
+                if nameStr.__len__() < 1:
+                    return
+                # another call to where the name needs to be set
+                self.UIManager.gotontinput(nameStr)
 
     def getScreen(self):
-        widgetArray = [
+        widgetArray: list[TTkWidget] = [
             NameScreen.logoLabel,
             NameScreen.enterLabel,
             NameScreen.nameLabel,
