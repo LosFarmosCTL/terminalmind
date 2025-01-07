@@ -14,6 +14,7 @@ from terminalmind.UI.gamescreen import GameScreen
 from terminalmind.UI.namescreen import NameScreen
 from terminalmind.UI.networkinputscreen import NetworkInputScreen
 from terminalmind.UI.networkscreen import NetworkScreen
+from terminalmind.UI.pausemenu import PauseScreen
 from terminalmind.UI.secretcode import SecretCode
 from terminalmind.UI.titlescreen import TitleScreen
 from terminalmind.UI.abstractmanager import AbstractManager
@@ -47,6 +48,7 @@ class UIManager(AbstractManager):
         self.networkscreen = NetworkScreen(self, False)
         self.chooseamountscreen = ChooseAmountScreen(self)
         self.namescreen = NameScreen(self)
+        self.pause = PauseScreen(self)
         self.name = ""
         self.colorAmount = 8
         self.positionAmount = 5
@@ -122,7 +124,7 @@ class UIManager(AbstractManager):
         self.currentGame.receiveGuess(guess)
 
     def resumeGame(self):
-        pass
+        self.evalNextScreen(self.currentGame.getScreen())
 
     def gototitle(self):
         self.titleScreen = TitleScreen(self)
@@ -154,7 +156,7 @@ class UIManager(AbstractManager):
         self.evalNextScreen(self.chooseamount.getScreen())
 
     def gotopause(self):
-        pass
+        self.evalNextScreen(self.pause.getScreen())
 
     def gotosecret(self, maxPositions: int, maxColors: int):
         self.maxPositions = maxPositions

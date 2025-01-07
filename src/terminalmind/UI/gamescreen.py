@@ -268,7 +268,7 @@ class GameScreen(AbstractScreen):
         if kevt.key == TTkK.Key_Space:
             pass
         if kevt.key == TTkK.Key_Escape:
-            pass
+            self.manager.gotopause()
         if self.inputlock:
             return
         if kevt.key == TTkK.Key_Backspace:

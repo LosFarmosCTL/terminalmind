@@ -1,10 +1,10 @@
 # pyright:basic
-from typing import Any
+from typing import AbstractSet, Any
 from TermTk.TTkCore.ttk import TTkKeyEvent
+from terminalmind.UI.abstractmanager import AbstractManager
 from terminalmind.UI.abstractscreen import AbstractScreen
 import TermTk as ttk
-from TermTk import TTkLabel, TTkVBoxLayout
-from terminalmind.UI.uimanager import UIManager
+from TermTk import TTkLabel, TTkVBoxLayout, TTkWidget
 import terminalmind.UI.l10n as l10n
 
 
@@ -48,7 +48,7 @@ class PauseScreen(AbstractScreen):
     labelArray = [resumeLabel, saveandquitLabel, quitLabel]
     position = 0
 
-    def __init__(self, UIManager: UIManager):
+    def __init__(self, UIManager: AbstractManager):
         self.UIManager = UIManager
 
     @staticmethod
@@ -63,8 +63,32 @@ class PauseScreen(AbstractScreen):
                 if kevt.key == "k":
                     self.UIManager.quit()
 
+            match kevt.key:
+                case ttk.TTkK.Key_Down:
+                    PauseScreen.logging("down")
+                    if PauseScreen.position < 2:
+                        PauseScreen.position += 1
+
+                case ttk.TTkK.Key_Up:
+                    if PauseScreen.position > 0:
+                        PauseScreen.position -= 1
+
+                case ttk.TTkK.Key_Enter:
+                    if PauseScreen.position == 0:
+                        self.UIManager.resumeGame()
+                    elif PauseScreen.position == 1:
+                        self.UIManager.quit()
+                    elif PauseScreen.position == 2:
+                        self.UIManager.quit()
+
+            for label in PauseScreen.labelArray:
+                label.setColor(ttk.TTkColor.RST)
+            PauseScreen.labelArray[PauseScreen.position].setColor(
+                ttk.TTkColor.fg("#f1162d")
+            )
+
     def getScreen(self):
-        widgetArray = [
+        widgetArray:list[TTkWidget] = [
             PauseScreen.logoLabel,
             PauseScreen.resumeLabel,
             PauseScreen.saveandquitLabel,
