@@ -5,19 +5,19 @@ from terminalmind.UI.abstractscreen import AbstractScreen
 import TermTk as ttk
 from TermTk import TTkLabel, TTkVBoxLayout
 from terminalmind.UI.uimanager import UIManager
-from terminalmind.UI.l10n import _
+import terminalmind.UI.l10n as l10n
 
 
 class ContinueScreen(AbstractScreen):
     vboxlayout = TTkVBoxLayout()
 
-    continueAscii = _("""
+    continueAscii = l10n._("""
     ╔═╗╔═╗╔╗╔╔╦╗╦╔╗╔╦ ╦╔═╗  ╔═╗╔═╗╦  ╦╔═╗
     ║  ║ ║║║║ ║ ║║║║║ ║║╣   ╚═╗╠═╣╚╗╔╝║╣ 
     ╚═╝╚═╝╝╚╝ ╩ ╩╝╚╝╚═╝╚═╝  ╚═╝╩ ╩ ╚╝ ╚═╝
     """)
 
-    newAscii = _("""
+    newAscii = l10n._("""
     ╔═╗╔╦╗╔═╗╦═╗╔╦╗  ╔═╗╔╗╔╔═╗╦ ╦
     ╚═╗ ║ ╠═╣╠╦╝ ║   ╠═╣║║║║╣ ║║║
     ╚═╝ ╩ ╩ ╩╩╚═ ╩   ╩ ╩╝╚╝╚═╝╚╩╝

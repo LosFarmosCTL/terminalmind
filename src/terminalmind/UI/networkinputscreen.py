@@ -7,24 +7,25 @@ import TermTk as ttk
 from TermTk import TTkLabel, TTkVBoxLayout
 from TermTk import TTkK
 import re
+import terminalmind.UI.l10n as l10n
 
 
 class NetworkInputScreen(AbstractScreen):
     vboxlayout = TTkVBoxLayout()
 
-    enterIPAscii = _("""
+    enterIPAscii = l10n._("""
     ╔═╗╔╗╔╔╦╗╔═╗╦═╗  ╦╔═╗
     ║╣ ║║║ ║ ║╣ ╠╦╝  ║╠═╝
     ╚═╝╝╚╝ ╩ ╚═╝╩╚═  ╩╩  
     """)
 
-    enterPortAscii = _("""
+    enterPortAscii = l10n._("""
     ╔═╗╔╗╔╔╦╗╔═╗╦═╗  ╔═╗╔═╗╦═╗╔╦╗
     ║╣ ║║║ ║ ║╣ ╠╦╝  ╠═╝║ ║╠╦╝ ║ 
     ╚═╝╝╚╝ ╩ ╚═╝╩╚═  ╩  ╚═╝╩╚═ ╩ 
     """)
 
-    conitnueAscii = _("""
+    conitnueAscii = l10n._("""
     ╔═╗╔═╗╔╗╔╔╦╗╦╔╗╔╦ ╦╔═╗
     ║  ║ ║║║║ ║ ║║║║║ ║║╣ 
     ╚═╝╚═╝╝╚╝ ╩ ╩╝╚╝╚═╝╚═╝

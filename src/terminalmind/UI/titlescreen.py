@@ -9,24 +9,24 @@ from TermTk import TTkK
 from TermTk import TTkLabel
 from terminalmind.UI.abstractmanager import AbstractManager
 from terminalmind.UI.abstractscreen import AbstractScreen
-from terminalmind.UI.l10n import _
+import terminalmind.UI.l10n as l10n
 
 
 class TitleScreen(AbstractScreen):
     # looks fucked, but isnt
-    MakerAscii: str = _("""
+    MakerAscii: str = l10n._("""
   ╔═╗┬  ┌─┐┬ ┬  ┌─┐┌─┐  ╔╦╗┌─┐┬┌─┌─┐┬─┐
   ╠═╝│  ├─┤└┬┘  ├─┤└─┐  ║║║├─┤├┴┐├┤ ├┬┘
   ╩  ┴─┘┴ ┴ ┴   ┴ ┴└─┘  ╩ ╩┴ ┴┴ ┴└─┘┴└─
   """)
 
-    BreakerAscii: str = _("""
+    BreakerAscii: str = l10n._("""
   ╔═╗┬  ┌─┐┬ ┬  ┌─┐┌─┐  ╔╗ ┬─┐┌─┐┌─┐┬┌─┌─┐┬─┐
   ╠═╝│  ├─┤└┬┘  ├─┤└─┐  ╠╩╗├┬┘├┤ ├─┤├┴┐├┤ ├┬┘
   ╩  ┴─┘┴ ┴ ┴   ┴ ┴└─┘  ╚═╝┴└─└─┘┴ ┴┴ ┴└─┘┴└─
   """)
 
-    QuitAscii: str = _("""
+    QuitAscii: str = l10n._("""
   ╔═╗ ┬ ┬┬┌┬┐
   ║═╬╗│ ││ │ 
   ╚═╝╚└─┘┴ ┴  

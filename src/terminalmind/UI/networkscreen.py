@@ -7,29 +7,30 @@ from TermTk import TTkLabel, TTkVBoxLayout, TTkWidget
 from TermTk import TTkK
 
 from terminalmind.UI.abstractmanager import AbstractManager
+import terminalmind.UI.l10n as l10n
 
 
 class NetworkScreen(AbstractScreen):
     vboxlayout = TTkVBoxLayout()
 
-    onlineAscii = _("""
+    onlineAscii = l10n._("""
     ╔═╗╦  ╔═╗╦ ╦  ╔═╗╔╗╔╦  ╦╔╗╔╔═╗
     ╠═╝║  ╠═╣╚╦╝  ║ ║║║║║  ║║║║║╣ 
     ╩  ╩═╝╩ ╩ ╩   ╚═╝╝╚╝╩═╝╩╝╚╝╚═╝
     """)
 
-    offlineAscii = _("""
+    offlineAscii = l10n._("""
     ╔═╗╦  ╔═╗╦ ╦  ╔═╗╔═╗╔═╗╦  ╦╔╗╔╔═╗
     ╠═╝║  ╠═╣╚╦╝  ║ ║╠╣ ╠╣ ║  ║║║║║╣ 
     ╩  ╩═╝╩ ╩ ╩   ╚═╝╚  ╚  ╩═╝╩╝╚╝╚═╝
     """)
 
-    continueAscii = _("""
+    continueAscii = l10n._("""
     ╔═╗╔═╗╔╗╔╔╦╗╦╔╗╔╦ ╦╔═╗  ╔═╗╔═╗╦  ╦╔═╗
     ║  ║ ║║║║ ║ ║║║║║ ║║╣   ╚═╗╠═╣╚╗╔╝║╣ 
     ╚═╝╚═╝╝╚╝ ╩ ╩╝╚╝╚═╝╚═╝  ╚═╝╩ ╩ ╚╝ ╚═╝
     """)
-    QuitAscii: str = _("""
+    QuitAscii: str = l10n._("""
     ╔═╗ ┬ ┬┬┌┬┐
     ║═╬╗│ ││ │ 
     ╚═╝╚└─┘┴ ┴ 

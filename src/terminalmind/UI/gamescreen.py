@@ -13,12 +13,13 @@ from TermTk import TTkLayout
 from terminalmind.UI.abstractmanager import AbstractManager
 from terminalmind.UI.abstractscreen import AbstractScreen
 from terminalmind.board.pin import Pin
+import terminalmind.UI.l10n as l10n
 
 
 class GameScreen(AbstractScreen):
-    gameTitle = _("Game")
-    evalTitle = _("Evaluation")
-    helpTitle = _("help")
+    gameTitle = l10n._("Game")
+    evalTitle = l10n._("Evaluation")
+    helpTitle = l10n._("help")
     # maxheight should be like 650
     ruleframe: TTkFrame = TTkFrame(title=helpTitle, border=True, maxWidth=0x20)  # pyright:ignore
     gameframe: TTkFrame = TTkFrame(

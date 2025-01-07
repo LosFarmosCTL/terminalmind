@@ -13,12 +13,10 @@ class Translator:
         if language != "en":
             try:
                 lang = gettext.translation(
-                    "text", localedir=print(os.path.join(os.path.dirname(__file__), "locales")), languages=[language]
+                    "text", localedir=os.path.join(os.path.dirname(__file__), "locales"), languages=[language]
                 )
                 lang.install()
-
-                _ = lang.gettext
-
+                _ = lambda text: lang.gettext(text)
             except FileNotFoundError:
                 print(f"Translation file for '{language}' not found")
         else:
@@ -35,10 +33,3 @@ if __name__ == "__main__":
     print(_("help"))
     translator.set_language("en")
     print(_("help"))
-
-    print(os.path.join(os.path.dirname(__file__), "locales"))
-
-    if os.path.exists("locales/de/LC_MESSAGES/text.mo"):
-        print("SUCCESS")
-    else:
-        print("HS")

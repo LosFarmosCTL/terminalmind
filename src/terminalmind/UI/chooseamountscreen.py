@@ -5,19 +5,19 @@ from terminalmind.UI.abstractscreen import AbstractScreen
 import TermTk as ttk
 from TermTk import TTkGridLayout, TTkLabel
 from TermTk import TTkK
-from terminalmind.UI.l10n import _
+import terminalmind.UI.l10n as l10n
 
 
 class ChooseAmountScreen(AbstractScreen):
     gridlayout = TTkGridLayout()
 
-    codeLengthAscii = _("""
+    codeLengthAscii = l10n._("""
     ╔═╗╔═╗╔╦╗╔═╗  ╦  ╔═╗╔╗╔╔═╗╔╦╗╦ ╦
     ║  ║ ║ ║║║╣   ║  ║╣ ║║║║ ╦ ║ ╠═╣
     ╚═╝╚═╝═╩╝╚═╝  ╩═╝╚═╝╝╚╝╚═╝ ╩ ╩ ╩
     """)
 
-    amountColorsAscii = _("""
+    amountColorsAscii = l10n._("""
     ╔═╗╔╦╗╔═╗╦ ╦╔╗╔╔╦╗  ╔═╗╔═╗╦  ╔═╗╦═╗╔═╗
     ╠═╣║║║║ ║║ ║║║║ ║   ║  ║ ║║  ║ ║╠╦╝╚═╗
     ╩ ╩╩ ╩╚═╝╚═╝╝╚╝ ╩   ╚═╝╚═╝╩═╝╚═╝╩╚═╚═╝
@@ -33,7 +33,7 @@ class ChooseAmountScreen(AbstractScreen):
 
     """
 
-    continueAscii = _("""
+    continueAscii = l10n._("""
     ╔═╗╔╗╔╔╦╗╔═╗╦═╗  ╔╦╗╔═╗  ╔═╗╔═╗╔╗╔╔╦╗╦╔╗╔╦ ╦╔═╗
     ║╣ ║║║ ║ ║╣ ╠╦╝   ║ ║ ║  ║  ║ ║║║║ ║ ║║║║║ ║║╣ 
     ╚═╝╝╚╝ ╩ ╚═╝╩╚═   ╩ ╚═╝  ╚═╝╚═╝╝╚╝ ╩ ╩╝╚╝╚═╝╚═╝

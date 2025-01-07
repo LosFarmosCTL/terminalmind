@@ -5,19 +5,19 @@ from terminalmind.UI.abstractscreen import AbstractScreen
 import TermTk as ttk
 from TermTk import TTkLabel, TTkVBoxLayout
 from TermTk import TTkK
-from terminalmind.UI.l10n import _
+import terminalmind.UI.l10n as l10n
 
 
 class ComputerOrHumanScreen(AbstractScreen):
     vboxlayout = TTkVBoxLayout()
 
-    playYourselfAscii = _("""
+    playYourselfAscii = l10n._("""
     ╔═╗╦  ╔═╗╦ ╦  ╦ ╦╔═╗╦ ╦╦═╗╔═╗╔═╗╦  ╔═╗
     ╠═╝║  ╠═╣╚╦╝  ╚╦╝║ ║║ ║╠╦╝╚═╗║╣ ║  ╠╣ 
     ╩  ╩═╝╩ ╩ ╩    ╩ ╚═╝╚═╝╩╚═╚═╝╚═╝╩═╝╚  
     """)
 
-    letCPUPlayAscii = _("""
+    letCPUPlayAscii = l10n._("""
     ╦  ╔═╗╔╦╗  ╔═╗╔═╗╦ ╦  ╔═╗╦  ╔═╗╦ ╦    
     ║  ║╣  ║   ║  ╠═╝║ ║  ╠═╝║  ╠═╣╚╦╝    
     ╩═╝╚═╝ ╩   ╚═╝╩  ╚═╝  ╩  ╩═╝╩ ╩ ╩     
