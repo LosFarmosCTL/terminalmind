@@ -12,10 +12,10 @@ class Board:
         self.noOfColumns = columns
 
         self.rows: list[BoardRow] = []
-        self.feedback: list[Feedback] = []
+        self.feedbacks: list[Feedback] = []
 
     def addRow(self, pins: list[Pin]):
-        if len(self.feedback) != len(self.rows):
+        if len(self.feedbacks) != len(self.rows):
             raise Exception("row can only be added after feedback")
         if len(self.rows) >= self.noOfRows:
             raise Exception("maximum number of rows reached")
@@ -25,14 +25,14 @@ class Board:
         self.rows.append(BoardRow(pins))
 
     def addFeedback(self, pins: list[Pin]):
-        if len(self.feedback) >= self.noOfRows:
+        if len(self.feedbacks) >= self.noOfRows:
             raise Exception("maximum number of feedbacks reached")
-        if len(self.rows) == len(self.feedback):
+        if len(self.rows) == len(self.feedbacks):
             raise Exception("feedback can only be added after a row")
-        elif len(pins) != self.noOfColumns:
+        elif len(pins) > self.noOfColumns:
             raise Exception("incorrect number of pins in feedback")
 
-        self.feedback.append(Feedback(pins))
+        self.feedbacks.append(Feedback(pins))
 
 
 @final
@@ -59,3 +59,6 @@ class Feedback:
             self.pins = pins
         elif pinString is not None:
             self.pins = [Pin(int(pin)) for pin in pinString]
+
+    def pinString(self):
+        return "".join([str(pin.value) for pin in self.pins])

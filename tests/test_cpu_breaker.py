@@ -1,5 +1,6 @@
 from terminalmind.board.pin import Pin
 from terminalmind.codebreaker.cpubreaker import CPUCodeBreaker
+from terminalmind.board.board import Board
 
 
 def test_init():
@@ -13,3 +14,34 @@ def test_init():
 
     # assert that every possible code is unique
     assert len(set(map(tuple, cpu_breaker.possible_codes))) == len(cpu_breaker.possible_codes)
+
+
+def test_init_with_board():
+    board = Board(10, 5)
+    board.addRow([Pin.RED, Pin.RED, Pin.GREEN, Pin.GREEN, Pin.YELLOW])
+    board.addFeedback([Pin.BLACK, Pin.WHITE, Pin.WHITE])
+
+    cpu_breaker = CPUCodeBreaker(5, 8, board)
+
+    assert cpu_breaker.possible_codes[0] == [Pin.RED, Pin.GREEN, Pin.RED, Pin.BLUE, Pin.BLUE]
+
+
+def test_get_guess_initial():
+    board = Board(10, 5)
+    cpu_breaker = CPUCodeBreaker(5, 8, board)
+
+    guess = cpu_breaker.getGuess(board)
+
+    assert guess.pins == [Pin.RED, Pin.RED, Pin.GREEN, Pin.GREEN, Pin.YELLOW]
+
+
+def test_get_guess():
+    board = Board(10, 5)
+    board.addRow([Pin.RED, Pin.RED, Pin.GREEN, Pin.GREEN, Pin.YELLOW])
+    board.addFeedback([Pin.BLACK, Pin.WHITE, Pin.WHITE])
+
+    cpu_breaker = CPUCodeBreaker(5, 8, board)
+
+    guess = cpu_breaker.getGuess(board)
+
+    assert guess.pins == [Pin.RED, Pin.GREEN, Pin.RED, Pin.BLUE, Pin.BLUE]

@@ -56,8 +56,7 @@ class Game:
                     # TODO: connect UI
                     self.breaker = HumanCodeBreaker()
                 case Player.CPU:
-                    # TODO: serialize state of CPUCodeBreaker algorithm
-                    self.breaker = CPUCodeBreaker(data.board.noOfColumns, data.colors)
+                    self.breaker = CPUCodeBreaker(data.board.noOfColumns, data.colors, board=data.board)
                 case _:
                     raise Exception("invalid breaker type")
 

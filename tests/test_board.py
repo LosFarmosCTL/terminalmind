@@ -67,7 +67,7 @@ def test_addFeedback():
     board.addRow([Pin.RED, Pin.GREEN])
     board.addFeedback([Pin.WHITE, Pin.BLACK])
 
-    assert board.feedback == [Feedback([Pin.WHITE, Pin.BLACK])]
+    assert board.feedbacks == [Feedback([Pin.WHITE, Pin.BLACK])]
 
 
 def test_addFeedback_noRow():
