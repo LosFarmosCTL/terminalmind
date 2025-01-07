@@ -5,22 +5,23 @@ from terminalmind.UI.abstractscreen import AbstractScreen
 import TermTk as ttk
 from TermTk import TTkLabel, TTkVBoxLayout
 from TermTk import TTkK
+from terminalmind.UI.l10n import _
 
 
 class ComputerOrHumanScreen(AbstractScreen):
     vboxlayout = TTkVBoxLayout()
 
-    playYourselfAscii = """
+    playYourselfAscii = _("""
     ╔═╗╦  ╔═╗╦ ╦  ╦ ╦╔═╗╦ ╦╦═╗╔═╗╔═╗╦  ╔═╗
     ╠═╝║  ╠═╣╚╦╝  ╚╦╝║ ║║ ║╠╦╝╚═╗║╣ ║  ╠╣ 
     ╩  ╩═╝╩ ╩ ╩    ╩ ╚═╝╚═╝╩╚═╚═╝╚═╝╩═╝╚  
-    """
+    """)
 
-    letCPUPlayAscii = """
+    letCPUPlayAscii = _("""
     ╦  ╔═╗╔╦╗  ╔═╗╔═╗╦ ╦  ╔═╗╦  ╔═╗╦ ╦    
     ║  ║╣  ║   ║  ╠═╝║ ║  ╠═╝║  ╠═╣╚╦╝    
     ╩═╝╚═╝ ╩   ╚═╝╩  ╚═╝  ╩  ╩═╝╩ ╩ ╩     
-    """
+    """)
 
     LogoAscii: str = """
   ████████╗███████╗██████╗ ███╗   ███╗██╗███╗   ██╗ █████╗ ██╗     ███╗   ███╗██╗███╗   ██╗██████╗ 

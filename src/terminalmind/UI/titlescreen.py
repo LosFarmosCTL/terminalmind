@@ -9,27 +9,28 @@ from TermTk import TTkK
 from TermTk import TTkLabel
 from terminalmind.UI.abstractmanager import AbstractManager
 from terminalmind.UI.abstractscreen import AbstractScreen
+from terminalmind.UI.l10n import _
 
 
 class TitleScreen(AbstractScreen):
     # looks fucked, but isnt
-    MakerAscii: str = """
+    MakerAscii: str = _("""
   ╔═╗┬  ┌─┐┬ ┬  ┌─┐┌─┐  ╔╦╗┌─┐┬┌─┌─┐┬─┐
   ╠═╝│  ├─┤└┬┘  ├─┤└─┐  ║║║├─┤├┴┐├┤ ├┬┘
   ╩  ┴─┘┴ ┴ ┴   ┴ ┴└─┘  ╩ ╩┴ ┴┴ ┴└─┘┴└─
-  """
+  """)
 
-    BreakerAscii: str = """
+    BreakerAscii: str = _("""
   ╔═╗┬  ┌─┐┬ ┬  ┌─┐┌─┐  ╔╗ ┬─┐┌─┐┌─┐┬┌─┌─┐┬─┐
   ╠═╝│  ├─┤└┬┘  ├─┤└─┐  ╠╩╗├┬┘├┤ ├─┤├┴┐├┤ ├┬┘
   ╩  ┴─┘┴ ┴ ┴   ┴ ┴└─┘  ╚═╝┴└─└─┘┴ ┴┴ ┴└─┘┴└─
-  """
+  """)
 
-    QuitAscii: str = """
+    QuitAscii: str = _("""
   ╔═╗ ┬ ┬┬┌┬┐
   ║═╬╗│ ││ │ 
   ╚═╝╚└─┘┴ ┴  
-  """
+  """)
 
     manager: AbstractManager
 

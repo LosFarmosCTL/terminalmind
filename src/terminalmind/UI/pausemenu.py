@@ -5,28 +5,29 @@ from terminalmind.UI.abstractscreen import AbstractScreen
 import TermTk as ttk
 from TermTk import TTkLabel, TTkVBoxLayout
 from terminalmind.UI.uimanager import UIManager
+from terminalmind.UI.l10n import _
 
 
 class PauseScreen(AbstractScreen):
     vboxlayout = TTkVBoxLayout()
 
-    saveandquitAscii = """
+    saveandquitAscii = _("""
     ╔═╗╔═╗╦  ╦╔═╗   ┬   ╔═╗ ╦ ╦╦╔╦╗
     ╚═╗╠═╣╚╗╔╝║╣   ┌┼─  ║═╬╗║ ║║ ║ 
     ╚═╝╩ ╩ ╚╝ ╚═╝  └┘   ╚═╝╚╚═╝╩ ╩ 
-    """
+    """)
 
-    quitAscii = """
+    quitAscii = _("""
     ╔═╗ ╦ ╦╦╔╦╗
     ║═╬╗║ ║║ ║ 
     ╚═╝╚╚═╝╩ ╩ 
-    """
+    """)
 
-    resumeAscii = """
+    resumeAscii = _("""
     ╦═╗╔═╗╔═╗╦ ╦╔╦╗╔═╗
     ╠╦╝║╣ ╚═╗║ ║║║║║╣ 
     ╩╚═╚═╝╚═╝╚═╝╩ ╩╚═╝
-    """
+    """)
 
     LogoAscii: str = """
   ████████╗███████╗██████╗ ███╗   ███╗██╗███╗   ██╗ █████╗ ██╗     ███╗   ███╗██╗███╗   ██╗██████╗ 

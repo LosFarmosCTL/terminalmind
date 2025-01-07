@@ -12,28 +12,28 @@ from terminalmind.UI.abstractmanager import AbstractManager
 class NetworkScreen(AbstractScreen):
     vboxlayout = TTkVBoxLayout()
 
-    onlineAscii = """
+    onlineAscii = _("""
     ╔═╗╦  ╔═╗╦ ╦  ╔═╗╔╗╔╦  ╦╔╗╔╔═╗
     ╠═╝║  ╠═╣╚╦╝  ║ ║║║║║  ║║║║║╣ 
     ╩  ╩═╝╩ ╩ ╩   ╚═╝╝╚╝╩═╝╩╝╚╝╚═╝
-    """
+    """)
 
-    offlineAscii = """
+    offlineAscii = _("""
     ╔═╗╦  ╔═╗╦ ╦  ╔═╗╔═╗╔═╗╦  ╦╔╗╔╔═╗
     ╠═╝║  ╠═╣╚╦╝  ║ ║╠╣ ╠╣ ║  ║║║║║╣ 
     ╩  ╩═╝╩ ╩ ╩   ╚═╝╚  ╚  ╩═╝╩╝╚╝╚═╝
-    """
+    """)
 
-    continueAscii = """
+    continueAscii = _("""
     ╔═╗╔═╗╔╗╔╔╦╗╦╔╗╔╦ ╦╔═╗  ╔═╗╔═╗╦  ╦╔═╗
     ║  ║ ║║║║ ║ ║║║║║ ║║╣   ╚═╗╠═╣╚╗╔╝║╣ 
     ╚═╝╚═╝╝╚╝ ╩ ╩╝╚╝╚═╝╚═╝  ╚═╝╩ ╩ ╚╝ ╚═╝
-    """
-    QuitAscii: str = """
+    """)
+    QuitAscii: str = _("""
     ╔═╗ ┬ ┬┬┌┬┐
     ║═╬╗│ ││ │ 
     ╚═╝╚└─┘┴ ┴ 
-"""
+""")
 
     LogoAscii: str = """
   ████████╗███████╗██████╗ ███╗   ███╗██╗███╗   ██╗ █████╗ ██╗     ███╗   ███╗██╗███╗   ██╗██████╗ 

@@ -7,16 +7,17 @@ import TermTk as ttk
 from TermTk import TTkLabel, TTkVBoxLayout
 from TermTk import TTkK
 from terminalmind.UI.uimanager import UIManager
+from terminalmind.UI.l10n import _
 
 
 class NameScreen(AbstractScreen):
     vboxlayout = TTkVBoxLayout()
 
-    enterAscii = """
+    enterAscii = _("""
     ╔═╗╔╗╔╔╦╗╔═╗╦═╗  ╦ ╦╔═╗╦ ╦╦═╗  ╔╗╔╔═╗╔╦╗╔═╗
     ║╣ ║║║ ║ ║╣ ╠╦╝  ╚╦╝║ ║║ ║╠╦╝  ║║║╠═╣║║║║╣ 
     ╚═╝╝╚╝ ╩ ╚═╝╩╚═   ╩ ╚═╝╚═╝╩╚═  ╝╚╝╩ ╩╩ ╩╚═╝
-    """
+    """)
 
     LogoAscii: str = """
   ████████╗███████╗██████╗ ███╗   ███╗██╗███╗   ██╗ █████╗ ██╗     ███╗   ███╗██╗███╗   ██╗██████╗ 

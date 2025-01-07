@@ -16,10 +16,11 @@ from terminalmind.board.pin import Pin
 
 
 class GameScreen(AbstractScreen):
-    gameTitle = "Game"
-    evalTitle = "Evaluation"
+    gameTitle = _("Game")
+    evalTitle = _("Evaluation")
+    helpTitle = _("help")
     # maxheight should be like 650
-    ruleframe: TTkFrame = TTkFrame(title="help", border=True, maxWidth=0x20)  # pyright:ignore
+    ruleframe: TTkFrame = TTkFrame(title=helpTitle, border=True, maxWidth=0x20)  # pyright:ignore
     gameframe: TTkFrame = TTkFrame(
         title=gameTitle,  # pyright:ignore
         border=True,

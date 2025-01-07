@@ -5,22 +5,23 @@ from terminalmind.UI.abstractscreen import AbstractScreen
 import TermTk as ttk
 from TermTk import TTkGridLayout, TTkLabel
 from TermTk import TTkK
+from terminalmind.UI.l10n import _
 
 
 class ChooseAmountScreen(AbstractScreen):
     gridlayout = TTkGridLayout()
 
-    codeLengthAscii = """
+    codeLengthAscii = _("""
     ╔═╗╔═╗╔╦╗╔═╗  ╦  ╔═╗╔╗╔╔═╗╔╦╗╦ ╦
     ║  ║ ║ ║║║╣   ║  ║╣ ║║║║ ╦ ║ ╠═╣
     ╚═╝╚═╝═╩╝╚═╝  ╩═╝╚═╝╝╚╝╚═╝ ╩ ╩ ╩
-    """
+    """)
 
-    amountColorsAscii = """
+    amountColorsAscii = _("""
     ╔═╗╔╦╗╔═╗╦ ╦╔╗╔╔╦╗  ╔═╗╔═╗╦  ╔═╗╦═╗╔═╗
     ╠═╣║║║║ ║║ ║║║║ ║   ║  ║ ║║  ║ ║╠╦╝╚═╗
     ╩ ╩╩ ╩╚═╝╚═╝╝╚╝ ╩   ╚═╝╚═╝╩═╝╚═╝╩╚═╚═╝
-    """
+    """)
 
     LogoAscii: str = """
   ████████╗███████╗██████╗ ███╗   ███╗██╗███╗   ██╗ █████╗ ██╗     ███╗   ███╗██╗███╗   ██╗██████╗ 
@@ -32,11 +33,11 @@ class ChooseAmountScreen(AbstractScreen):
 
     """
 
-    continueAscii = """
+    continueAscii = _("""
     ╔═╗╔╗╔╔╦╗╔═╗╦═╗  ╔╦╗╔═╗  ╔═╗╔═╗╔╗╔╔╦╗╦╔╗╔╦ ╦╔═╗
     ║╣ ║║║ ║ ║╣ ╠╦╝   ║ ║ ║  ║  ║ ║║║║ ║ ║║║║║ ║║╣ 
     ╚═╝╝╚╝ ╩ ╚═╝╩╚═   ╩ ╚═╝  ╚═╝╚═╝╝╚╝ ╩ ╩╝╚╝╚═╝╚═╝
-    """
+    """)
 
     codeLengthLabel = TTkLabel(text=codeLengthAscii)  # 1 #pyright:ignore
     codeLengthLabel.setColor(ttk.TTkColor.fg("#f1162d"))  # pyright:ignore

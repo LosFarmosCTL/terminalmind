@@ -12,23 +12,23 @@ import re
 class NetworkInputScreen(AbstractScreen):
     vboxlayout = TTkVBoxLayout()
 
-    enterIPAscii = """
+    enterIPAscii = _("""
     ╔═╗╔╗╔╔╦╗╔═╗╦═╗  ╦╔═╗
     ║╣ ║║║ ║ ║╣ ╠╦╝  ║╠═╝
     ╚═╝╝╚╝ ╩ ╚═╝╩╚═  ╩╩  
-    """
+    """)
 
-    enterPortAscii = """
+    enterPortAscii = _("""
     ╔═╗╔╗╔╔╦╗╔═╗╦═╗  ╔═╗╔═╗╦═╗╔╦╗
     ║╣ ║║║ ║ ║╣ ╠╦╝  ╠═╝║ ║╠╦╝ ║ 
     ╚═╝╝╚╝ ╩ ╚═╝╩╚═  ╩  ╚═╝╩╚═ ╩ 
-    """
+    """)
 
-    conitnueAscii = """
+    conitnueAscii = _("""
     ╔═╗╔═╗╔╗╔╔╦╗╦╔╗╔╦ ╦╔═╗
     ║  ║ ║║║║ ║ ║║║║║ ║║╣ 
     ╚═╝╚═╝╝╚╝ ╩ ╩╝╚╝╚═╝╚═╝
-    """
+    """)
 
     LogoAscii: str = """
   ████████╗███████╗██████╗ ███╗   ███╗██╗███╗   ██╗ █████╗ ██╗     ███╗   ███╗██╗███╗   ██╗██████╗ 

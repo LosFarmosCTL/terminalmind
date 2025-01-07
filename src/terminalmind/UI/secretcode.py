@@ -8,16 +8,17 @@ from TermTk import TTkFrame, TTkHBoxLayout, TTkLabel, TTkString, TTkVBoxLayout
 from TermTk import TTkK
 
 from terminalmind.board.pin import Pin
+from terminalmind.UI.l10n import _
 
 
 class SecretCode(AbstractScreen):
     vboxlayout = TTkHBoxLayout()
 
-    enterCodeAscii = """
+    enterCodeAscii = _("""
     ╔╦╗╔═╗╦╔═╔═╗  ╦ ╦╔═╗╦ ╦╦═╗  ╔═╗╔═╗╔╦╗╔═╗
     ║║║╠═╣╠╩╗║╣   ╚╦╝║ ║║ ║╠╦╝  ║  ║ ║ ║║║╣ 
     ╩ ╩╩ ╩╩ ╩╚═╝   ╩ ╚═╝╚═╝╩╚═  ╚═╝╚═╝═╩╝╚═╝
-    """
+    """)
 
     LogoAscii: str = """
   ████████╗███████╗██████╗ ███╗   ███╗██╗███╗   ██╗ █████╗ ██╗     ███╗   ███╗██╗███╗   ██╗██████╗ 
@@ -62,14 +63,14 @@ class SecretCode(AbstractScreen):
 
     # inputframe.style()["default"]["fillColor"] = ttk.TTkColor.bg("#B7643E")
 
-    NUMBER_1_RED_TEXT = "1 -> Red\n"
-    NUMBER_2_GREEN_TEXT = "2 -> Green\n"
-    NUMBER_3_YELLOW_TEXT = "3 -> Yellow\n"
-    NUMBER_4_BLUE_TEXT = "4 -> Blue\n"
-    NUMBER_5_ORANGE_TEXT = "5 -> Orange\n"
-    NUMBER_6_BROWN_TEXT = "6 -> Brown\n"
-    NUMBER_7_WHITE_TEXT = "7 -> White\n"
-    NUMBER_8_BLACK_TEXT = "8 -> Black\n"
+    NUMBER_1_RED_TEXT = _("1 -> Red\n")
+    NUMBER_2_GREEN_TEXT = _("2 -> Green\n")
+    NUMBER_3_YELLOW_TEXT = _("3 -> Yellow\n")
+    NUMBER_4_BLUE_TEXT = _("4 -> Blue\n")
+    NUMBER_5_ORANGE_TEXT = _("5 -> Orange\n")
+    NUMBER_6_BROWN_TEXT = _("6 -> Brown\n")
+    NUMBER_7_WHITE_TEXT = _("7 -> White\n")
+    NUMBER_8_BLACK_TEXT = _("8 -> Black\n")
 
     helpTextArray = [
         NUMBER_1_RED_TEXT,
