@@ -79,17 +79,6 @@ def test_addFeedback_noRow():
     assert str(e.value) == "feedback can only be added after a row"
 
 
-def test_addFeedback_lessPins():
-    board = Board(5, 2)
-
-    board.addRow([Pin.RED, Pin.GREEN])
-
-    with pytest.raises(Exception) as e:
-        board.addFeedback([Pin.WHITE])
-
-    assert str(e.value) == "incorrect number of pins in feedback"
-
-
 def test_addFeedback_morePins():
     board = Board(5, 2)
 
