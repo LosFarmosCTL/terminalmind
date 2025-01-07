@@ -8,24 +8,27 @@ from terminalmind.codemaker.maker import CodeMaker
 
 @final
 class CPUCodeMaker(CodeMaker):
-    # TODO: add initializer to load stored game
-    def __init__(self, positions: int, colors: int):
+    def __init__(self, positions: int, colors: int, code: BoardRow | None = None) -> None:
         super().__init__()
         self.positions = positions
         self.colors = colors
 
-        self.code: list[Pin] = []
-        for _ in range(positions):
-            self.code.append(Pin(random.randint(1, colors)))
+        if code is not None:
+            self.code = code
+        else:
+            pins: list[Pin] = []
+            for _ in range(positions):
+                pins.append(Pin(random.randint(1, colors)))
+            self.code = BoardRow(pins)
 
     @override
     def getFeedback(self, row: BoardRow) -> Feedback:
         pins: list[Pin] = []
 
         for i in range(self.positions):
-            if self.code[i] == row.pins[i]:
+            if self.code.pins[i] == row.pins[i]:
                 pins.append(Pin.BLACK)
-            elif row.pins[i] in self.code:
+            elif row.pins[i] in self.code.pins:
                 pins.append(Pin.WHITE)
 
         return Feedback(pins)

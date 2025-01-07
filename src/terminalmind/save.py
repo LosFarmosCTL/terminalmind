@@ -2,8 +2,7 @@ from dataclasses import asdict, dataclass
 import json
 from typing import Any
 from enum import Enum
-from terminalmind.board.pin import Pin
-from terminalmind.board.board import Board
+from terminalmind.board.board import Board, BoardRow
 
 
 class Player(str, Enum):
@@ -14,8 +13,9 @@ class Player(str, Enum):
 
 @dataclass
 class GameData:
-    code: list[Pin]
+    code: BoardRow | None
     board: Board
+    colors: int
 
     maker: Player
     breaker: Player
